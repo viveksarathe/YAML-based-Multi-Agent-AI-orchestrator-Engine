@@ -2,7 +2,7 @@
 
 A declarative AI agent workflow system that enables you to define and execute multi-agent pipelines using simple YAML configuration files.
 
-[Run a sample workflow](#-quick-start) · [Example execution logs](#sample-verbose-output)
+[Run the offline example](#offline-example) · [Run with an LLM](#-quick-start) · [Example execution logs](#sample-verbose-output)
 
 ## 🏗️ Architecture
 ```
@@ -77,13 +77,34 @@ USER / CLI
 │                                                             │
 │  Accessed ONLY through Orchestrator                         │
 └─────────────────────────────────────────────────────────────┘
+## Offline example
+
+From the repository root, install these dependencies in a Python 3.12 virtual environment.
+
+```sh
+python -m pip install pyyaml pydantic pydantic-settings python-dotenv httpx anthropic openai
+python -m examples.offline_review
+python -m examples.offline_review --fail-editor
+```
+
+The example parses [a three-step YAML workflow](examples/offline-review.yaml) and runs the normal sequential executor with deterministic agents. It uses temporary JSON memory, makes no API calls, and requires no API keys.
+
+The first run exits with code 0 and lists `reviewer`, `editor`, and `publisher` as completed. The second exits with code 1, identifies a timeout in step 2, and lists only `reviewer`. The example confirms that JSON history was saved before cleaning up its temporary directory.
+
+### When a workflow step fails
+
+- **Sequential.** The first error stops the workflow, skips later steps, and records the failed step. Completed outputs remain in the execution result and saved history.
+- **Parallel.** The executor waits for all branches. A branch error fails the run and skips the aggregator. Outputs from branches that already succeeded remain available for diagnosis.
+- **CLI.** A failed execution returns exit code 1. Run with `--verbose` for the execution log. The normal CLI saves JSON history under `memory/<workflow_id>.json`.
+
 ## 🚀 Quick Start
 
 ### 1. Setup Environment
 
 ```bash
 # Clone and navigate to project
-cd final-YAML-Project
+git clone https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine.git
+cd YAML-based-Multi-Agent-AI-orchestrator-Engine
 
 # Install dependencies
 pip install -r requirements.txt

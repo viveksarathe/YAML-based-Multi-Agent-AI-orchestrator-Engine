@@ -1,0 +1,23 @@
+agents:
+  - id: reviewer
+    role: Reviewer
+    goal: Identify a missing recovery step.
+    model: openai
+    instruction: Review the deployment checklist.
+  - id: editor
+    role: Editor
+    goal: Turn review findings into a follow-up checklist.
+    model: openai
+    instruction: Summarize the reviewer's findings.
+  - id: publisher
+    role: Publisher
+    goal: Produce the final checklist.
+    model: openai
+    instruction: Publish the editor's checklist.
+
+workflow:
+  type: sequential
+  steps:
+    - agent: reviewer
+    - agent: editor
+    - agent: publisher
