@@ -2,6 +2,8 @@
 
 A declarative AI agent workflow system that enables you to define and execute multi-agent pipelines using simple YAML configuration files.
 
+[Run a sample workflow](#-quick-start) · [Example execution logs](#sample-verbose-output)
+
 ## 🏗️ Architecture
 ```
 USER / CLI
