@@ -54,7 +54,7 @@ class SequentialExecutor(BaseExecutor):
                 raise WorkflowExecutionError(
                     f"Agent not found: {agent_id}",
                     agent_id=agent_id,
-                    step=step_index
+                    step=step_index + 1
                 )
 
             self.memory.add_log({
@@ -94,7 +94,7 @@ class SequentialExecutor(BaseExecutor):
                 raise WorkflowExecutionError(
                     str(e),
                     agent_id=agent_id,
-                    step=step_index
+                    step=step_index + 1
                 )
 
         self.memory.add_log({
